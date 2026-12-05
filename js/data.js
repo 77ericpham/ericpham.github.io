@@ -1,7 +1,7 @@
 /**
  * ============================================================
  *  SITE CONTENT — edit this file only.
- *  Source: CV_Pham_Xuan_Tri.pdf + LinkedIn (linkedin.com/in/erictrip)
+ *  Source: CV + LinkedIn (linkedin.com/in/erictrip)
  * ============================================================
  */
 window.SITE_DATA = {
@@ -80,14 +80,6 @@ window.SITE_DATA = {
       ],
       tags: ["Object Detection", "Visual QA", "Scene Text Recognition", "OCR"]
     }
-  ],
-
-  // ---- Skills grouped by category ----
-  skills: [
-    { group: "Research areas", icon: "★", items: ["Computer Vision", "Explainable AI", "Multimodal Learning", "Vision-Language Models", "Video Event Retrieval", "Speech Emotion Recognition", "Single-cell Data Integration"] },
-    { group: "AI / ML stack", icon: "⚙", items: ["Python", "PyTorch", "Deep Learning", "Machine Learning", "MLOps", "Large Language Models", "Information Retrieval"] },
-    { group: "Teaching", icon: "◎", items: ["Basic Programming", "Data Structures & Algorithms", "Artificial Intelligence", "MLOps", "Deep Learning", "Thesis Supervision", "Competition Mentoring"] },
-    { group: "Soft skills", icon: "✦", items: ["Scientific Writing", "Public Speaking", "Mentoring", "Workshop Facilitation", "Team Collaboration"] }
   ],
 
   // ---- Publications (most recent first) ----

@@ -26,10 +26,10 @@
       <ul class="nav-menu" id="nav-menu">
         <li><a href="#about">About</a></li>
         <li><a href="#experience">Experience</a></li>
-        <li><a href="#skills">Skills</a></li>
         <li><a href="#publications">Publications</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#education">Education</a></li>
+        <li><a href="learning/">Learning</a></li>
         <li><a href="#contact">Contact</a></li>
         <li>
           <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
@@ -97,19 +97,8 @@
       </div>
     </section>
 
-    <!-- SKILLS -->
-    <section class="section" id="skills">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="section-kicker">Skills</span>
-          <h2>What I work with</h2>
-        </div>
-        <div class="skills-grid" id="skills-grid"></div>
-      </div>
-    </section>
-
     <!-- PUBLICATIONS & BOOKS -->
-    <section class="section section-alt" id="publications">
+    <section class="section" id="publications">
       <div class="container">
         <div class="section-head reveal">
           <span class="section-kicker">Research</span>
@@ -129,13 +118,27 @@
     </section>
 
     <!-- PROJECTS -->
-    <section class="section" id="projects">
+    <section class="section section-alt" id="projects">
       <div class="container">
         <div class="section-head reveal">
           <span class="section-kicker">Projects</span>
           <h2>Research systems &amp; projects</h2>
         </div>
         <div class="projects-grid" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- LEARNING (latest posts) -->
+    <section class="section" id="learning">
+      <div class="container">
+        <div class="section-head section-head-row reveal">
+          <div>
+            <span class="section-kicker">Learning</span>
+            <h2>Latest notes &amp; posts</h2>
+          </div>
+          <a class="btn btn-ghost" href="learning/">All posts →</a>
+        </div>
+        <div class="post-grid" id="latest-posts"></div>
       </div>
     </section>
 
@@ -181,6 +184,7 @@
     </div>
   </footer>
 
+  <script src="learning/posts.js"></script>
   <script src="js/data.js"></script>
   <script src="js/main.js"></script>
 </body>

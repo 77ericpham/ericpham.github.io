@@ -2,6 +2,14 @@
   const D = window.SITE_DATA || {};
   const $ = (sel) => document.querySelector(sel);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const fmtDate = (d) => new Date(d + "T00:00:00").toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+  const postCard = (p, base) => `
+    <a class="post-card reveal" href="${base}post.html?p=${encodeURIComponent(p.slug)}">
+      <div class="post-meta"><time datetime="${esc(p.date)}">${esc(fmtDate(p.date))}</time>${p.readingTime ? `<span>· ${esc(p.readingTime)}</span>` : ""}</div>
+      <h3>${esc(p.title)}</h3>
+      <p>${esc(p.summary)}</p>
+      <div class="tl-tags">${(p.tags || []).map((t) => `<span class="chip">${esc(t)}</span>`).join("")}</div>
+    </a>`;
   const isPlaceholder = (s) => /^\s*\[.*\]\s*$/.test(String(s ?? ""));
 
   // ---- Theme ----
@@ -82,12 +90,13 @@
       </article>
     </li>`).join("");
 
-  // ---- Skills ----
-  $("#skills-grid").innerHTML = (D.skills || []).map((g) => `
-    <div class="skill-group reveal">
-      <h3><span class="ico">${esc(g.icon || "•")}</span>${esc(g.group)}</h3>
-      <div class="skill-tags">${(g.items || []).map((s) => `<span class="chip">${esc(s)}</span>`).join("")}</div>
-    </div>`).join("");
+  // ---- Latest learning posts ----
+  const latest = $("#latest-posts");
+  if (latest) {
+    const posts = (window.POSTS || []).slice().sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+    if (posts.length) latest.innerHTML = posts.map((p) => postCard(p, "learning/")).join("");
+    else { $("#learning")?.remove(); }
+  }
 
   // ---- Projects ----
   $("#projects-grid").innerHTML = (D.projects || []).map((p) => `
